@@ -1,10 +1,10 @@
 import * as path from 'path';
+import { util } from 'vortex-api';
 import { IInstruction } from 'vortex-api/lib/types/api';
 import { MOD_FILE_EXT } from '.';
-import { remote } from "electron";
 
 export const UserPaths = {
-	userDataPath: (): string => path.join(remote.app.getPath('home'), 'Documents', 'Horizon Zero Dawn'),
+	userDataPath: (): string => path.join(util.getVortexPath('documents'), 'Horizon Zero Dawn'),
 	userConfigPath: (): string => path.join(UserPaths.userDataPath(), 'Saved Game', 'profile'),
 	saveGamesPath: (): string => path.join(UserPaths.userDataPath(), 'Saved Game'),
 }
